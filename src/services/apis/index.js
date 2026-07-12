@@ -1,9 +1,10 @@
 import { create } from "apisauce";
 import { apiMonitor } from "./monitor";
+import { showPlanLimitAlert } from "../../components/PlanLimitAlert";
 
-const BASE_URL = "https://api.brainrecoding.in/api/r1";
+// const BASE_URL = "https://api.brainrecoding.in/api/r1";
 // const BASE_URL = "https://testapi.brainrecoding.in/api/r1";
-// const BASE_URL = "http://localhost:4000/api/r1";
+const BASE_URL = "http://localhost:4000/api/r1";
 
 export const URIS = {
   LOGIN_USER: "/auth/login",
@@ -17,6 +18,7 @@ export const URIS = {
   GET_LEADS: "/lead/seller/all",
   GET_STATES: "/app/states",
   CREATE_LEAD: "/lead",
+  CREATE_PUBLIC_LEAD: "/lead/public",
   LEAD_FOLLOWUP: "/LeadFollowUp",
   GET_LEAD_FOLLOWUP: "/LeadFollowUp/all",
   GET_DASHBOARD: "lead/dashboard",
@@ -70,6 +72,13 @@ api.axiosInstance.interceptors.response.use(
   async (error) => {
     let originalRequest = error.config;
     let isunauth = error.response && error.response.status === 401;
+    let isForbidden = error.response && error.response.status === 403;
+    if (isForbidden) {
+      let message = error.response?.data?.message || "";
+      if (message.includes("Plan limit")) {
+        showPlanLimitAlert();
+      }
+    }
     if (isunauth && !originalRequest._retry && !originalRequest.headers._retry) {
       originalRequest._retry = true;
     } else {

@@ -80,6 +80,28 @@ export function useGetRoles() {
   return { ...rest, isFetched, fetchStatus };
 }
 
+// Public lookup used on the shareable lead-capture form to greet the
+// visitor with the referring staff member's name & organization.
+export function useGetPublicStaffProfile(staffId, enabled = true) {
+  const { isFetched, fetchStatus, ...rest } = useQuery({
+    queryKey: ["publicStaffProfile", staffId],
+    queryFn: async () => {
+      const res = await apiClient.get(URIS.SELLER, { id: staffId });
+      if (res.ok) {
+        return res.data;
+      } else {
+        throw res.data;
+      }
+    },
+    enabled: enabled && !!staffId,
+    retry: false,
+    refetchOnReconnect: false,
+    refetchOnMount: true,
+    refetchOnWindowFocus: false,
+  });
+  return { ...rest, isFetched, fetchStatus };
+}
+
 export function useInActiveStaff(config) {
   return useMutation({
     mutationFn: async (payload) => {

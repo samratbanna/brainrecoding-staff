@@ -25,7 +25,9 @@ export const useLeadStore = create((set, get) => ({
   },
   createLeadAction: async (payload) => {
     set({ createLeadStatus: STATUS.FETCHING });
-    const { ok, data } = await apis.createLeadApi(removeEmptyKeys(payload));
+    const { ok, data } = await apis.createPublicLeadApi(
+      removeEmptyKeys(payload),
+    );
     if (ok) {
       set({
         createLeadStatus: STATUS.SUCCESS,

@@ -13,14 +13,26 @@ export const GreetingModal = ({ isOpen, onClose }) => {
         pincode } = particularLead || {}
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose}>
+        <Modal isOpen={isOpen} onClose={onClose} isCentered>
             <ModalOverlay />
-            <ModalContent>
-                <ModalCloseButton />
+            <ModalContent borderRadius="xl" overflow="hidden">
+                <Box bgGradient="linear(to-r, purple.600, blue.500, teal.400)" h="8px" />
+                <ModalCloseButton color="white" top={3} />
                 <ModalBody>
                     <Box p={6}>
-                        <Center><Box borderRadius={50} border="3px solid" color='green.400' borderColor='green.400'><TiTick fontSize={50} /></Box></Center>
-                        <Text color='green.400' mt={2} fontSize="3xl" fontWeight='bold'>Thanks for Submitting the form!</Text>
+                        <Center>
+                            <Box
+                                borderRadius="full"
+                                p={3}
+                                bgGradient="linear(to-br, green.400, teal.400)"
+                                color="white"
+                                boxShadow="lg"
+                            >
+                                <TiTick fontSize={44} />
+                            </Box>
+                        </Center>
+                        <Text textAlign="center" color='green.500' mt={3} fontSize="2xl" fontWeight='bold'>Thanks for Submitting the form!</Text>
+                        <Text textAlign="center" color='gray.500' fontSize="sm" mb={2}>We&apos;ve received your details and will get back to you soon.</Text>
                         <Box my={2}>
                             {map(HEADING, h => {
                                 const leadData = find(particularLead, (v, k) => k === h.id)
