@@ -2,12 +2,14 @@ import { create } from "apisauce";
 import { apiMonitor } from "./monitor";
 import { showPlanLimitAlert } from "../../components/PlanLimitAlert";
 
-// const BASE_URL = "https://api.brainrecoding.in/api/r1";
+// const BASE_URL = "https://api.coachuniverse.in/api/r1";
 // const BASE_URL = "https://testapi.brainrecoding.in/api/r1";
-const BASE_URL = "http://localhost:4000/api/r1";
+// const BASE_URL = "http://localhost:4000/api/r1";
+export const BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000/api/r1";
 
 export const URIS = {
-  LOGIN_USER: "/auth/login",
+LOGIN_USER: "/auth/login",
   LOGOUT_USER: "/logout",
   SELLER: "/seller",
   GET_SELLER: "/seller/all",
