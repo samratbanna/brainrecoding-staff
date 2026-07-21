@@ -50,6 +50,16 @@ export const URIS = {
   EMPLOYEE_LEAD_STATUS_SNAPSHOT: "/employee-dashboard/lead-status-snapshot",
   EMPLOYEE_SCORECARD: "/employee-dashboard/scorecard",
   EMPLOYEE_RECENT_LEAD_TIMELINE: "/employee-dashboard/recent-lead-timeline",
+
+  // Custom Forms
+  FORMS_VISIBLE: "/forms/visible",
+  FORM: "/forms",
+  FORM_SUBMISSIONS: "/form-submissions",
+  FORM_SUBMISSIONS_BY_FORM: "/form-submissions/by-form",
+
+  // Form Share Links
+  FORM_SHARE_LINKS: "/form-share-links",
+  PUBLIC_FORM: "/public/forms",
 };
 
 let api = create({
