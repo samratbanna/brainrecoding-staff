@@ -12,7 +12,7 @@ import { sortBy } from "lodash";
 import NextLink from "next/link";
 import { useLoginStore } from "@/store/login";
 import {
-  useCreateFormSubmission,
+  useSubmitForm,
   useGetForm,
 } from "@/services/form-builder.service";
 import { ErrorAlert } from "@/utils/Helper";
@@ -36,9 +36,10 @@ export const SubmitFormPage = ({ formId }) => {
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm();
 
-  const { mutate: submitForm, isPending } = useCreateFormSubmission({
+  const { mutate: submitForm, isPending } = useSubmitForm({
     onSuccess: () => {
       onOpenGreetModal();
       reset();
@@ -93,6 +94,7 @@ export const SubmitFormPage = ({ formId }) => {
                   fields={sortBy(form?.fields, "order")}
                   control={control}
                   errors={errors}
+                  setValue={setValue}
                 />
                 <Button
                   type="submit"

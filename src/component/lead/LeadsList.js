@@ -60,6 +60,8 @@ import { DemoListModal } from "./DemoListModal";
 import { DemoModal } from "./DemoModal";
 import {AssignCollaboratorModal} from "./AssignColloboratorModal";
 import { useGetBottomHeirarchy } from "@/services/staff.service";
+import { useSearchParams } from "next/navigation";
+import { useGetVisibleForms } from "@/services/form-builder.service";
 
 const columnHelper = createColumnHelper();
 
@@ -109,6 +111,21 @@ export const LeadsList = ({ payload }) => {
   } = useDisclosure();
 
   const { userData } = useLoginStore((s) => ({ userData: s.userData }));
+
+  const searchParams = useSearchParams();
+  const formIdParam = searchParams.get("formId");
+
+  const { data: visibleFormsData } = useGetVisibleForms(
+    userData?._id,
+    userData?.role
+  );
+  const forms = visibleFormsData?.data || [];
+
+  useEffect(() => {
+    if (formIdParam) {
+      setValue("formId", formIdParam);
+    }
+  }, [formIdParam, setValue]);
 
   const {
     isOpen: isOpenFollowUpModal,
@@ -448,6 +465,9 @@ export const LeadsList = ({ payload }) => {
       ...getValues(),
       ...payload,
     };
+    if (formIdParam) {
+      params["formId"] = formIdParam;
+    }
     if (isTeleCaller) {
       params["telecallerId"] = userData?._id;
       _getLeads(params);
@@ -455,7 +475,7 @@ export const LeadsList = ({ payload }) => {
       params["staffId"] = userData?._id;
       _getLeads(params);
     }
-  }, [currentPage, pageLimit, getValues, _getLeads, userData, isTeleCaller, payload]);
+  }, [currentPage, pageLimit, getValues, _getLeads, userData, isTeleCaller, payload, formIdParam]);
 
   const onApply = () => {
     const filteredObj = Object.fromEntries(
@@ -491,6 +511,7 @@ export const LeadsList = ({ payload }) => {
     setValue("contact", "");
     setValue("stateName", "");
     setValue("district", "");
+    setValue("formId", "");
     setCurrentPage(1);
   };
 
@@ -652,6 +673,24 @@ export const LeadsList = ({ payload }) => {
                     {map(LEADSTATUS, (city) => (
                       <option key={city.id} value={city.id}>
                         {city.title}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              />
+              <Controller
+                control={control}
+                name="formId"
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    placeholder="Select Form"
+                    size="sm"
+                    w="200px"
+                  >
+                    {map(forms, (form) => (
+                      <option key={form._id} value={form._id}>
+                        {form.name}
                       </option>
                     ))}
                   </Select>

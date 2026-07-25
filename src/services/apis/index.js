@@ -54,8 +54,6 @@ export const URIS = {
   // Custom Forms
   FORMS_VISIBLE: "/forms/visible",
   FORM: "/forms",
-  FORM_SUBMISSIONS: "/form-submissions",
-  FORM_SUBMISSIONS_BY_FORM: "/form-submissions/by-form",
 
   // Form Share Links
   FORM_SHARE_LINKS: "/form-share-links",

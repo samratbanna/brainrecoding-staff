@@ -55,6 +55,13 @@ export const MyFormsList = () => {
                       <Button size="sm" variant="outline" onClick={() => handleOpenShare(form)}>
                         Share
                       </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => router.push(`/leads?formId=${form._id}`)}
+                      >
+                        View Leads
+                      </Button>
                     </HStack>
                   </Stack>
                 </CardBody>

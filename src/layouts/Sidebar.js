@@ -51,11 +51,6 @@ export const Sidebar = ({ showSidebarMenu, toggleSidebarMenu, showExtraSidear })
           route: "/leads",
         },
         {
-          title: "Form Leads",
-          icon: <MdDynamicForm />,
-          route: "/form-leads",
-        },
-        {
           title: "Tasks",
           icon: <HiOutlineAcademicCap />,
           route: "/task",
@@ -84,11 +79,6 @@ export const Sidebar = ({ showSidebarMenu, toggleSidebarMenu, showExtraSidear })
           title: "Forms",
           icon: <MdDynamicForm />,
           route: "/forms",
-        },
-        {
-          title: "My Submissions",
-          icon: <MdDynamicForm />,
-          route: "/forms/submissions",
         },
       ] :
 

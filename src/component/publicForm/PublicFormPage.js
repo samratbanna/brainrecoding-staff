@@ -19,6 +19,7 @@ export const PublicFormPage = ({ token }) => {
     control,
     handleSubmit,
     formState: { errors },
+    setValue,
   } = useForm();
 
   const { mutate: submitForm, isPending } = useSubmitPublicForm({
@@ -90,6 +91,7 @@ export const PublicFormPage = ({ token }) => {
               fields={sortBy(form?.fields, "order")}
               control={control}
               errors={errors}
+              setValue={setValue}
             />
             <Button
               type="submit"
