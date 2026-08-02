@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { URIS, apiClient } from "./apis";
 
 export function useAssignMultipleCollaborator(config) {
@@ -24,6 +24,20 @@ export function useGetLeadColloborator(config) {
       throw response.data;
     },
     ...config,
+  });
+}
+
+export function useGetLeadsByIds(ids, enabled = true) {
+  return useQuery({
+    queryKey: [URIS.LEADS_BY_IDS, ids],
+    queryFn: async () => {
+      const res = await apiClient.get(URIS.LEADS_BY_IDS, {
+        ids: (ids || []).join(","),
+      });
+      if (res.ok) return res.data;
+      throw res.data;
+    },
+    enabled: !!(ids && ids.length) && enabled,
   });
 }
 

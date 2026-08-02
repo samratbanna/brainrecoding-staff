@@ -36,6 +36,8 @@ export const URIS = {
   // task
   TASK: "/tasks",
   ALL_TASK: "/tasks/all",
+  // duplicate leads
+  LEADS_BY_IDS: "/lead/by-ids",
   CALL_LOGS: "/CallLogs",
   ALL_CALL_LOGS: "/CallLogs/all",
 

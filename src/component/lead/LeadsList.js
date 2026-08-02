@@ -54,6 +54,7 @@ import { MeetingListModal } from "./MeetingListModal";
 import { threeDotsCss } from "@/theme";
 import { getDateRanges } from "@/utils/Helper";
 import { LeadColloboratorModal } from "./collebratorModal";
+import { DuplicateLeadsModal } from "./DuplicateLeadsModal";
 import { CallLogModal } from "./CallLogModal";
 import { CallLogListModal } from "./CallListModal";
 import { DemoListModal } from "./DemoListModal";
@@ -158,6 +159,13 @@ export const LeadsList = ({ payload }) => {
     onOpen: onOpenColloboratorModal,
     onClose: onCloseColloboratorModal,
   } = useDisclosure();
+
+  const {
+    isOpen: isDuplicateModal,
+    onOpen: onOpenDuplicateModal,
+    onClose: onCloseDuplicateModal,
+  } = useDisclosure();
+  const [duplicateLeadIds, setDuplicateLeadIds] = useState([]);
 
   const {
     isOpen: isOpenDemoModal,
@@ -323,6 +331,19 @@ export const LeadsList = ({ payload }) => {
               {info.row.original?.leadSource ? (
                 <Tag size="sm" colorScheme="defaultColor" mt={1}>
                   <TagLabel>{info.row.original.leadSource}</TagLabel>
+                </Tag>
+              ) : null}
+              {info.row.original?.isDuplicate ? (
+                <Tag
+                  size="sm"
+                  colorScheme="red"
+                  mt={1}
+                  cursor="pointer"
+                  onClick={() =>
+                    handleViewDuplicates(info.row.original?.duplicateLeadIds)
+                  }
+                >
+                  <TagLabel>Possible Duplicate</TagLabel>
                 </Tag>
               ) : null}
             </Box>
@@ -565,6 +586,11 @@ export const LeadsList = ({ payload }) => {
   const handleViewCollaborator = (id = null) => {
     onOpenColloboratorModal();
     setLeadsId(id);
+  };
+
+  const handleViewDuplicates = (ids) => {
+    setDuplicateLeadIds(ids || []);
+    onOpenDuplicateModal();
   };
 
   const handleStatus = (status, leadId, data) => {
@@ -1209,6 +1235,14 @@ export const LeadsList = ({ payload }) => {
           isOpen={isColloboratorModal}
           onClose={onCloseColloboratorModal}
           leadId={leadsId}
+        />
+      )}
+
+      {isDuplicateModal && (
+        <DuplicateLeadsModal
+          isOpen={isDuplicateModal}
+          onClose={onCloseDuplicateModal}
+          duplicateLeadIds={duplicateLeadIds}
         />
       )}
 
