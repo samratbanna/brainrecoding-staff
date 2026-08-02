@@ -15,7 +15,7 @@ export function Providers({
 }) {
     return (
         <CacheProvider>
-            {children.props?.childProp?.segment === 'createLead' ?
+            {(children.props?.childProp?.segment === 'createLead' || children.props?.childProp?.segment === 'f') ?
                 <ChakraProvider theme={customTheme}>
                     {children}
                 </ChakraProvider>

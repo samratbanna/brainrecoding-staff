@@ -21,6 +21,8 @@ export const apis = {
 
   /* Leads */
   getLeadsApi: (payload) => apiClient.get(URIS.GET_LEADS, payload),
+  getLeadsByIdsApi: (ids) =>
+    apiClient.get(URIS.LEADS_BY_IDS, { ids: (ids || []).join(",") }),
   createLeadApi: (payload) => apiClient.post(URIS.CREATE_LEAD, payload),
   createPublicLeadApi: (payload) =>
     apiClient.post(URIS.CREATE_PUBLIC_LEAD, payload),

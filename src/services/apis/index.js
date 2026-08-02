@@ -40,6 +40,8 @@ LOGIN_USER: "/auth/login",
   // task
   TASK: "/tasks",
   ALL_TASK: "/tasks/all",
+  // duplicate leads
+  LEADS_BY_IDS: "/lead/by-ids",
   CALL_LOGS: "/CallLogs",
   ALL_CALL_LOGS: "/CallLogs/all",
 
@@ -54,6 +56,14 @@ LOGIN_USER: "/auth/login",
   EMPLOYEE_LEAD_STATUS_SNAPSHOT: "/employee-dashboard/lead-status-snapshot",
   EMPLOYEE_SCORECARD: "/employee-dashboard/scorecard",
   EMPLOYEE_RECENT_LEAD_TIMELINE: "/employee-dashboard/recent-lead-timeline",
+
+  // Custom Forms
+  FORMS_VISIBLE: "/forms/visible",
+  FORM: "/forms",
+
+  // Form Share Links
+  FORM_SHARE_LINKS: "/form-share-links",
+  PUBLIC_FORM: "/public/forms",
 };
 
 let api = create({

@@ -19,7 +19,7 @@ import { concat, find, map } from "lodash";
 import Link from "next/link";
 import { FaChevronCircleLeft, FaChevronCircleRight, FaChevronDown, FaChild, FaUsers } from "react-icons/fa";
 import { CloseIcon } from "@chakra-ui/icons";
-import { MdOutlineSpaceDashboard } from "react-icons/md";
+import { MdOutlineSpaceDashboard, MdDynamicForm } from "react-icons/md";
 import { HiOutlineAcademicCap } from "react-icons/hi";
 
 import { usePathname } from "next/navigation";
@@ -74,6 +74,11 @@ export const Sidebar = ({ showSidebarMenu, toggleSidebarMenu, showExtraSidear })
           title: "My Team",
           icon: <FaUsers />,
           route: "/my-team",
+        },
+        {
+          title: "Forms",
+          icon: <MdDynamicForm />,
+          route: "/forms",
         },
       ] :
 

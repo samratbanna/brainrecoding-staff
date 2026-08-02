@@ -54,12 +54,15 @@ import { MeetingListModal } from "./MeetingListModal";
 import { threeDotsCss } from "@/theme";
 import { getDateRanges } from "@/utils/Helper";
 import { LeadColloboratorModal } from "./collebratorModal";
+import { DuplicateLeadsModal } from "./DuplicateLeadsModal";
 import { CallLogModal } from "./CallLogModal";
 import { CallLogListModal } from "./CallListModal";
 import { DemoListModal } from "./DemoListModal";
 import { DemoModal } from "./DemoModal";
 import {AssignCollaboratorModal} from "./AssignColloboratorModal";
 import { useGetBottomHeirarchy } from "@/services/staff.service";
+import { useSearchParams } from "next/navigation";
+import { useGetVisibleForms } from "@/services/form-builder.service";
 
 const columnHelper = createColumnHelper();
 
@@ -110,6 +113,21 @@ export const LeadsList = ({ payload }) => {
 
   const { userData } = useLoginStore((s) => ({ userData: s.userData }));
 
+  const searchParams = useSearchParams();
+  const formIdParam = searchParams.get("formId");
+
+  const { data: visibleFormsData } = useGetVisibleForms(
+    userData?._id,
+    userData?.role
+  );
+  const forms = visibleFormsData?.data || [];
+
+  useEffect(() => {
+    if (formIdParam) {
+      setValue("formId", formIdParam);
+    }
+  }, [formIdParam, setValue]);
+
   const {
     isOpen: isOpenFollowUpModal,
     onOpen: onOpenFollowUpModal,
@@ -141,6 +159,13 @@ export const LeadsList = ({ payload }) => {
     onOpen: onOpenColloboratorModal,
     onClose: onCloseColloboratorModal,
   } = useDisclosure();
+
+  const {
+    isOpen: isDuplicateModal,
+    onOpen: onOpenDuplicateModal,
+    onClose: onCloseDuplicateModal,
+  } = useDisclosure();
+  const [duplicateLeadIds, setDuplicateLeadIds] = useState([]);
 
   const {
     isOpen: isOpenDemoModal,
@@ -308,6 +333,19 @@ export const LeadsList = ({ payload }) => {
                   <TagLabel>{info.row.original.leadSource}</TagLabel>
                 </Tag>
               ) : null}
+              {info.row.original?.isDuplicate ? (
+                <Tag
+                  size="sm"
+                  colorScheme="red"
+                  mt={1}
+                  cursor="pointer"
+                  onClick={() =>
+                    handleViewDuplicates(info.row.original?.duplicateLeadIds)
+                  }
+                >
+                  <TagLabel>Possible Duplicate</TagLabel>
+                </Tag>
+              ) : null}
             </Box>
           );
         },
@@ -448,6 +486,9 @@ export const LeadsList = ({ payload }) => {
       ...getValues(),
       ...payload,
     };
+    if (formIdParam) {
+      params["formId"] = formIdParam;
+    }
     if (isTeleCaller) {
       params["telecallerId"] = userData?._id;
       _getLeads(params);
@@ -455,7 +496,7 @@ export const LeadsList = ({ payload }) => {
       params["staffId"] = userData?._id;
       _getLeads(params);
     }
-  }, [currentPage, pageLimit, getValues, _getLeads, userData, isTeleCaller, payload]);
+  }, [currentPage, pageLimit, getValues, _getLeads, userData, isTeleCaller, payload, formIdParam]);
 
   const onApply = () => {
     const filteredObj = Object.fromEntries(
@@ -491,6 +532,7 @@ export const LeadsList = ({ payload }) => {
     setValue("contact", "");
     setValue("stateName", "");
     setValue("district", "");
+    setValue("formId", "");
     setCurrentPage(1);
   };
 
@@ -544,6 +586,11 @@ export const LeadsList = ({ payload }) => {
   const handleViewCollaborator = (id = null) => {
     onOpenColloboratorModal();
     setLeadsId(id);
+  };
+
+  const handleViewDuplicates = (ids) => {
+    setDuplicateLeadIds(ids || []);
+    onOpenDuplicateModal();
   };
 
   const handleStatus = (status, leadId, data) => {
@@ -652,6 +699,24 @@ export const LeadsList = ({ payload }) => {
                     {map(LEADSTATUS, (city) => (
                       <option key={city.id} value={city.id}>
                         {city.title}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              />
+              <Controller
+                control={control}
+                name="formId"
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    placeholder="Select Form"
+                    size="sm"
+                    w="200px"
+                  >
+                    {map(forms, (form) => (
+                      <option key={form._id} value={form._id}>
+                        {form.name}
                       </option>
                     ))}
                   </Select>
@@ -1170,6 +1235,14 @@ export const LeadsList = ({ payload }) => {
           isOpen={isColloboratorModal}
           onClose={onCloseColloboratorModal}
           leadId={leadsId}
+        />
+      )}
+
+      {isDuplicateModal && (
+        <DuplicateLeadsModal
+          isOpen={isDuplicateModal}
+          onClose={onCloseDuplicateModal}
+          duplicateLeadIds={duplicateLeadIds}
         />
       )}
 
