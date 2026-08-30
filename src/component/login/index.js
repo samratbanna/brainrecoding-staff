@@ -62,7 +62,7 @@ export const Login = () => {
     >
       <Stack spacing={8} mx={"auto"} maxW={"lg"} py={12} px={6}>
         <Stack align={"center"}>
-          <Heading fontSize={"4xl"}>Sign in to Brain Recoding</Heading>
+          <Heading fontSize={"4xl"}>Sign in to Troventia CRM</Heading>
         </Stack>
         <Box rounded={"lg"} bg={useColorModeValue("white", "gray.700")} boxShadow={"lg"} p={8}>
           <form onSubmit={handleSubmit(onSubmit)}>

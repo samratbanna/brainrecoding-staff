@@ -36,7 +36,7 @@ export const ShareLeadModal = ({ isOpen, onClose }) => {
 
   useEffect(() => {
     setReferCodeLink(
-      `http://app.brainrecoding.in/createLead/?id=${userData?._id}&type=${userData?.type}`
+      `https://staff.troventia.com/createLead/?id=${userData?._id}&type=${userData?.type}`
     );
   }, [setReferCodeLink, userData]);
 

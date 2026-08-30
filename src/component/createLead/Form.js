@@ -101,7 +101,7 @@ export const Form = () => {
     staffProfile?.organization?.name ||
     staffProfile?.org?.name ||
     staffProfile?.orgName ||
-    "Brain Recoding";
+    "Troventia CRM";
 
   const selectedState = watch("state");
   const selectedDistrict = watch("district");

@@ -6,10 +6,10 @@ import { QueryClientProviderContainer } from "./queryClientProvider";
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Brain Recoding',
-  description: `Brain Recoding - An IIT Alumni Venture \n\n Super Memory - Rapid Recall System पूरी किताब पेज नंबर सहित याद करें मात्र 24 Hours में`,
+  title: 'Troventia CRM',
+  description: 'Troventia CRM - Streamline your leads, sales and team management, all in one place.',
   openGraph: {
-    images: 'assets/franchise.jpg',
+    images: 'assets/troventiaLogo.png',
   },
 }
 
@@ -21,7 +21,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-        <link rel="icon" href="assets/logo.jpg"/>
+        <link rel="icon" href="assets/troventiaIcon.png"/>
       </head>
       <body>
       <QueryClientProviderContainer>

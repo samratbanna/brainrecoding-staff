@@ -58,7 +58,7 @@ export const DashboardHeader = ({ toggleSidebarMenu }) => {
                   w={[{ base: "239px", md: "263px", lg: "263px" }]}
                   h={{ lg: "50px", md: "45px", base: "40px" }}
                   size="md"
-                  src="assets/brainRecoding.jpg"
+                  src="assets/troventiaLogo.png"
                   alt="logo"
                 />
               }
@@ -66,7 +66,7 @@ export const DashboardHeader = ({ toggleSidebarMenu }) => {
             <Box fontWeight="bold">
               <Text noOfLines={1}>
                 <Text fontSize={{ base: "md", lg: "lg" }} color="white">
-                  Brain Recoding
+                  Troventia CRM
                 </Text>
               </Text>
             </Box>
